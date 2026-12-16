@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kodera — el estudio detrás de Puntitos</title>
-    <meta name="description" content="Kodera LLC es el estudio independiente que diseña y mantiene Puntitos, el anotador de Truco, Burako, Generala y Backgammon para iPhone, iPad y Android.">
+    <meta name="description" content="Kodera LLC es el estudio independiente que diseña y mantiene Puntitos, el anotador de Truco, Burako, Generala, Backgammon, Chinchón y Escoba para iPhone, iPad y Android.">
     <link rel="canonical" href="https://www.koderastudio.com/">
     <meta name="theme-color" content="#0c0b09" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f4eee2" media="(prefers-color-scheme: light)">
@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Kodera">
     <meta property="og:url" content="https://www.koderastudio.com/">
     <meta property="og:title" content="Kodera — el estudio detrás de Puntitos">
-    <meta property="og:description" content="Hacemos Puntitos, el anotador de Truco, Burako, Generala y Backgammon. Sin papel, sin publicidad y sin discusiones.">
+    <meta property="og:description" content="Hacemos Puntitos, el anotador de Truco, Chinchón, Burako, Generala, Backgammon y Escoba. Sin papel, sin publicidad y sin discusiones.">
     <meta property="og:image" content="https://www.koderastudio.com/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -595,7 +595,7 @@
         .games-head h2 { max-width: 640px; }
         .games {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 22px;
             list-style: none;
         }
@@ -621,6 +621,8 @@
         .games li:nth-child(2) .game-card { transform: rotate(1deg) translateY(10px); }
         .games li:nth-child(3) .game-card { transform: rotate(-0.8deg); }
         .games li:nth-child(4) .game-card { transform: rotate(1.6deg) translateY(10px); }
+        .games li:nth-child(5) .game-card { transform: rotate(-1.1deg); }
+        .games li:nth-child(6) .game-card { transform: rotate(0.9deg) translateY(10px); }
         .games li .game-card:hover { transform: rotate(0) translateY(-8px); }
         .pip {
             display: flex;
@@ -662,8 +664,8 @@
 
         .extras {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 0 30px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 30px 30px;
             list-style: none;
         }
         .extras-title {
@@ -920,7 +922,7 @@
                 <div class="hero-copy">
                     <div class="label" data-i18n="hero_eyebrow">Estudio independiente de apps</div>
                     <h1 data-i18n="hero_title">Hacemos <em>Puntitos</em>, el anotador de la mesa.</h1>
-                    <p class="hero-sub" data-i18n="hero_sub">Kodera es un estudio chico. Diseñamos, programamos y mantenemos Puntitos para que cada partida de Truco, Burako, Generala o Backgammon quede bien anotada: sin papel, sin publicidad y sin discusiones.</p>
+                    <p class="hero-sub" data-i18n="hero_sub">Kodera es un estudio chico. Diseñamos, programamos y mantenemos Puntitos para que cada partida de Truco, Chinchón, Burako, Generala, Backgammon o Escoba quede bien anotada: sin papel, sin publicidad y sin discusiones.</p>
                     <div class="hero-actions">
                         <a class="badge-link" href="https://apps.apple.com/app/id6761696563" rel="noopener">
                             <img data-badge src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/es-mx" alt="Descargar en la App Store" width="150" height="50">
@@ -966,8 +968,8 @@
                             <img class="app-icon" src="/assets/puntitos-icon-192.webp" srcset="/assets/puntitos-icon-192.webp 1x, /assets/puntitos-icon-384.webp 2x" width="96" height="96" alt="" >
                             <h2 class="app-name" id="puntitos-title">Puntitos<span>.</span></h2>
                         </div>
-                        <p class="app-tagline reveal d1" data-i18n="app_tagline">Anotador de Truco, Burako, Generala y Backgammon.</p>
-                        <p class="app-copy reveal d2" data-i18n="app_copy">Los puntos de siempre, anotados como en la mesa: palitos para el truco, planilla para la generala, bajadas para el burako y el cubo para el backgammon. Pensada para usar con una mano mientras jugás.</p>
+                        <p class="app-tagline reveal d1" data-i18n="app_tagline">Anotador de Truco, Chinchón, Burako, Generala, Backgammon y Escoba.</p>
+                        <p class="app-copy reveal d2" data-i18n="app_copy">Los puntos de siempre, anotados como en la mesa: palitos para el truco, lo que quedó en la mano para el chinchón, bajadas para el burako, planilla para la generala, el cubo para el backgammon y las escobas de cada mano. Pensada para usar con una mano mientras jugás.</p>
                         <ul class="facts reveal d2">
                             <li data-i18n="fact_free">Gratis</li>
                             <li data-i18n="fact_devices">iPhone, iPad y Android</li>
@@ -995,7 +997,7 @@
                 </div>
 
                 <div class="games-head">
-                    <h2 class="reveal" data-i18n="games_title">Cuatro juegos, cada uno con <em>su planilla</em>.</h2>
+                    <h2 class="reveal" data-i18n="games_title">Seis juegos, cada uno con <em>su planilla</em>.</h2>
                 </div>
                 <ul class="games">
                     <li class="reveal">
@@ -1003,11 +1005,20 @@
                             <div class="pip"><b>T</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 4v16M5 4h14M19 4v16M5 20h14M5 20 19 4"/></svg></div>
                             <h3>Truco</h3>
                             <div class="meta" data-i18n="truco_meta">A 15 o a 30 · de 2 a 6</div>
-                            <p data-i18n="truco_desc">Los palitos, como en la mesa. Un toque por punto, deshacer cuando alguien se equivoca y, en 3 contra 3, el pica pica que sigue la mano solo.</p>
+                            <p data-i18n="truco_desc">Los palitos, como en la mesa: un toque por punto o los botones de envido y truco, que suman según el reglamento. Pica pica en 3 contra 3, gallo de a tres y, si en tu mesa se juega, mus.</p>
                             <div class="pip bottom" aria-hidden="true"><b>T</b></div>
                         </article>
                     </li>
                     <li class="reveal d1">
+                        <article class="game-card">
+                            <div class="pip"><b>Ch</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="5" width="9" height="13.5" rx="1.5" transform="rotate(-12 8 11.75)"/><rect x="11.5" y="5" width="9" height="13.5" rx="1.5" transform="rotate(10 16 11.75)"/></svg></div>
+                            <h3>Chinchón</h3>
+                            <div class="meta" data-i18n="chin_meta">De 2 a 8, o en parejas</div>
+                            <p data-i18n="chin_desc">Anotás las cartas que te quedaron, con atajos para menos diez, chinchón y quién cortó. Pasás de 100 y te vas, con reenganche. ¿En tu mesa es conga? También.</p>
+                            <div class="pip bottom" aria-hidden="true"><b>Ch</b></div>
+                        </article>
+                    </li>
+                    <li class="reveal d2">
                         <article class="game-card">
                             <div class="pip"><b>B</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="8" height="12" rx="1.5"/><rect x="13" y="6" width="8" height="12" rx="1.5"/><circle cx="7" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="17" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></div>
                             <h3 data-i18n="burako_name">Burako</h3>
@@ -1016,7 +1027,7 @@
                             <div class="pip bottom" aria-hidden="true"><b>B</b></div>
                         </article>
                     </li>
-                    <li class="reveal d2">
+                    <li class="reveal">
                         <article class="game-card">
                             <div class="pip"><b>G</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><g fill="currentColor" stroke="none"><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="8.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="8.5" cy="15.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/></g></svg></div>
                             <h3>Generala</h3>
@@ -1025,13 +1036,22 @@
                             <div class="pip bottom" aria-hidden="true"><b>G</b></div>
                         </article>
                     </li>
-                    <li class="reveal d3">
+                    <li class="reveal d1">
                         <article class="game-card">
                             <div class="pip"><b data-i18n="bg_pip">Bg</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4h18M3 20h18M4 4l2.5 7L9 4M15 4l2.5 7L20 4M4 20l2.5-7L9 20M15 20l2.5-7L20 20"/></svg></div>
                             <h3 data-i18n="bg_name">Backgammon</h3>
                             <div class="meta" data-i18n="bg_meta">A 3, 5, 7, 11 o 15</div>
                             <p data-i18n="bg_desc">Cubo de doblar con posesión: doblás, aceptás o rechazás y la app hace las cuentas. Gammon y backgammon valen doble y triple.</p>
                             <div class="pip bottom" aria-hidden="true"><b data-i18n="bg_pip">Bg</b></div>
+                        </article>
+                    </li>
+                    <li class="reveal d2">
+                        <article class="game-card">
+                            <div class="pip"><b>E</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3l-3.2 9"/><path d="M8 12h8l2.5 9h-13z"/><path d="M9.5 16.5l-.6 4.5M12 16.5V21M14.5 16.5l.6 4.5"/></svg></div>
+                            <h3 data-i18n="esc_name">Escoba</h3>
+                            <div class="meta" data-i18n="esc_meta">La de 15 · de 2 a 6 o en parejas</div>
+                            <p data-i18n="esc_desc">Tocás quién se llevó cada cosa —escobas, cartas, oros, el siete de oro, los sietes— y se suma solo. O anotás sólo el total de la mano.</p>
+                            <div class="pip bottom" aria-hidden="true"><b>E</b></div>
                         </article>
                     </li>
                 </ul>
@@ -1053,6 +1073,14 @@
                     <li class="reveal d3">
                         <h3 data-i18n="ex_c_title">Tarjetas</h3>
                         <p data-i18n="ex_c_desc">El resultado final en una imagen lista para mandar al grupo.</p>
+                    </li>
+                    <li class="reveal">
+                        <h3 data-i18n="ex_v_title">En vivo</h3>
+                        <p data-i18n="ex_v_desc">Transmití la partida: tu mesa sigue cada punto desde su teléfono y, en Generala y Burako, también puede anotar.</p>
+                    </li>
+                    <li class="reveal d1">
+                        <h3 data-i18n="ex_r_title">Reglas</h3>
+                        <p data-i18n="ex_r_desc">Las reglas de cada juego en la app, con dibujos: cuánto vale cada cosa y lo que depende de cada mesa.</p>
                     </li>
                 </ul>
             </div>
@@ -1102,14 +1130,18 @@
                         <div class="label reveal" data-i18n="cl_label">Bitácora</div>
                         <h2 class="reveal d1" id="bitacora-title" data-i18n="cl_title">Una app que <em>se cuida</em>.</h2>
                     </div>
-                    <p class="reveal d2" data-i18n="cl_sub">Más de 30 versiones desde que salió, en abril de 2026. Estas son algunas:</p>
+                    <p class="reveal d2" data-i18n="cl_sub">Más de 80 versiones desde que salió, en abril de 2026. Estas son algunas:</p>
                 </div>
                 <ol class="changelog">
-                    <li class="reveal"><span class="v">5.1</span><time datetime="2026-09" data-i18n="m_sep">Sep 2026</time><p data-i18n="cl_51">Más ágil: el historial completo al instante y un aviso si el teléfono se queda sin lugar en medio de una partida.</p></li>
+                    <li class="reveal"><span class="v">6.2</span><time datetime="2026-12" data-i18n="m_dec">Dic 2026</time><p data-i18n="cl_62">El lugar de cada partida, en el Historial y en Estadísticas, y Grafito, un tema nuevo en gris y celeste.</p></li>
+                    <li class="reveal"><span class="v">6.0</span><time datetime="2026-12" data-i18n="m_dec">Dic 2026</time><p data-i18n="cl_60">Botones de envido y truco que suman según el reglamento, y «Editar partida» en todos los juegos.</p></li>
+                    <li class="reveal"><span class="v">5.28</span><time datetime="2026-12" data-i18n="m_dec">Dic 2026</time><p data-i18n="cl_528">Llega la Escoba, el sexto juego: la de 15, de 2 a 6 o en parejas.</p></li>
+                    <li class="reveal"><span class="v">5.20</span><time datetime="2026-11" data-i18n="m_nov">Nov 2026</time><p data-i18n="cl_520">Puntitos llega a Android, en Google Play.</p></li>
+                    <li class="reveal"><span class="v">5.18</span><time datetime="2026-11" data-i18n="m_nov">Nov 2026</time><p data-i18n="cl_518">Las reglas de cada juego, en la app y para compartir.</p></li>
+                    <li class="reveal"><span class="v">5.12</span><time datetime="2026-10" data-i18n="m_oct">Oct 2026</time><p data-i18n="cl_512">Llega el Chinchón, el quinto juego, con menos diez, cortes y reenganches.</p></li>
+                    <li class="reveal"><span class="v">5.3</span><time datetime="2026-10" data-i18n="m_oct">Oct 2026</time><p data-i18n="cl_53">Partidas en vivo: tus amigos siguen cada punto desde su teléfono.</p></li>
                     <li class="reveal"><span class="v">5.0</span><time datetime="2026-09" data-i18n="m_sep">Sep 2026</time><p data-i18n="cl_50">Torneos: la llave con amigos en Truco, Burako o Backgammon, por eliminación, liga o grupos.</p></li>
-                    <li class="reveal"><span class="v">4.8</span><time datetime="2026-09" data-i18n="m_sep">Sep 2026</time><p data-i18n="cl_48">Pica pica renovado: se carga una sola vez quién es mano y la app sigue la ronda sola.</p></li>
                     <li class="reveal"><span class="v">4.0</span><time datetime="2026-08" data-i18n="m_aug">Ago 2026</time><p data-i18n="cl_40">Llega el Backgammon, con cubo de doblar, gammon y backgammon.</p></li>
-                    <li class="reveal"><span class="v">3.11</span><time datetime="2026-06" data-i18n="m_jun">Jun 2026</time><p data-i18n="cl_311">Cara a cara: tu récord contra cada amigo y como compañeros.</p></li>
                     <li class="reveal"><span class="v">1.0</span><time datetime="2026-04" data-i18n="m_apr">Abr 2026</time><p data-i18n="cl_10">Puntitos llega a la App Store.</p></li>
                 </ol>
                 <p class="changelog-more reveal">
@@ -1192,15 +1224,15 @@
                 nav_studio: 'Studio',
                 hero_eyebrow: 'Independent app studio',
                 hero_title: 'We make <em>Puntitos</em>, the scorekeeper for the table.',
-                hero_sub: 'Kodera is a small studio. We design, build and maintain Puntitos so every game of Truco, Burako, Generala or Backgammon is scored right — no paper, no ads, no arguments.',
+                hero_sub: 'Kodera is a small studio. We design, build and maintain Puntitos so every game of Truco, Chinchón, Burako, Generala, Backgammon or Escoba is scored right — no paper, no ads, no arguments.',
                 hero_link: 'Meet the app',
                 sheet_to: 'to 30',
                 sheet_team: 'Team',
                 sheet_us: 'Us',
                 sheet_them: 'Them',
                 app_label: 'The app',
-                app_tagline: 'Scorekeeper for Truco, Burako, Generala and Backgammon.',
-                app_copy: 'Scores kept the way they are at the table: tally marks for Truco, a full sheet for Generala, melds for Burako and the doubling cube for Backgammon. Designed to use one-handed while you play.',
+                app_tagline: 'Scorekeeper for Truco, Chinchón, Burako, Generala, Backgammon and Escoba.',
+                app_copy: 'Scores kept the way they are at the table: tally marks for Truco, the cards left in hand for Chinchón, melds for Burako, a full sheet for Generala, the doubling cube for Backgammon and the escobas of every hand. Designed to use one-handed while you play.',
                 fact_free: 'Free',
                 fact_devices: 'iPhone, iPad & Android',
                 fact_since: 'Since April 2026',
@@ -1208,9 +1240,9 @@
                 shot_truco: 'A Truco game scored with tally marks: Us 12, Them 8',
                 shot_burako: 'Burako scoresheet for two pairs, hand by hand',
                 fan_caption: 'Screens from the app',
-                games_title: 'Four games, each with <em>its own scoresheet</em>.',
+                games_title: 'Six games, each with <em>its own scoresheet</em>.',
                 truco_meta: 'To 15 or 30 · 2 to 6 players',
-                truco_desc: 'Tally marks, just like at the table. One tap per point, undo when someone slips, and in 3-vs-3 the pica pica rounds follow the hand on their own.',
+                truco_desc: 'Tally marks, just like at the table: one tap per point, or Envido and Truco buttons that score by the rulebook. Pica pica in 3-vs-3, gallo for three and, if your table plays it, mus.',
                 burako_name: 'Burako',
                 burako_meta: 'One-on-one or in pairs',
                 burako_desc: 'A sheet per hand with melds and automatic totals. The table learns the seating order and the app tells you who starts.',
@@ -1220,6 +1252,11 @@
                 bg_name: 'Backgammon',
                 bg_meta: 'To 3, 5, 7, 11 or 15',
                 bg_desc: 'Doubling cube with ownership: double, take or drop and the app does the math. Gammons and backgammons count double and triple.',
+                chin_meta: '2 to 8, or in pairs',
+                chin_desc: 'Enter the cards left in your hand, with shortcuts for minus ten, chinchón and who closed. Go over 100 and you\u2019re out, with re-entry. Your table calls it conga? That works too.',
+                esc_name: 'Escoba',
+                esc_meta: 'Escoba de 15 · 2 to 6, or in pairs',
+                esc_desc: 'Tap who took each point — escobas, cards, golds, the seven of golds, the sevens — and it adds up for you. Or just enter the hand\u2019s total.',
                 extras_title: 'And for game night:',
                 ex_t_title: 'Tournaments',
                 ex_t_desc: 'Set up a bracket with friends: knockout, league or groups, with standings, bracket and a podium to share.',
@@ -1229,6 +1266,10 @@
                 ex_s_desc: 'Records, streaks, comebacks, blowouts and your head-to-head with each friend.',
                 ex_c_title: 'Share cards',
                 ex_c_desc: 'The final result as an image, ready for the group chat.',
+                ex_v_title: 'Live',
+                ex_v_desc: 'Broadcast the game: your table follows every point from their phones and, in Generala and Burako, can score too.',
+                ex_r_title: 'Rules',
+                ex_r_desc: 'The rules of every game in the app, illustrated: what everything is worth and what depends on each table.',
                 pr_label: 'Principles',
                 pr_title: 'Made for the table, <em>not for ads</em>.',
                 pr1_t: 'No ads.',
@@ -1241,16 +1282,22 @@
                 pr4_d: 'No third-party advertising or tracking tools. The <a href="/puntos/privacy">privacy policy</a> explains what is stored and why.',
                 cl_label: 'Changelog',
                 cl_title: 'An app that’s <em>looked after</em>.',
-                cl_sub: 'More than 30 releases since it launched in April 2026. A few of them:',
+                cl_sub: 'More than 80 releases since it launched in April 2026. A few of them:',
+                m_dec: 'Dec 2026',
+                m_nov: 'Nov 2026',
+                m_oct: 'Oct 2026',
                 m_sep: 'Sep 2026',
                 m_aug: 'Aug 2026',
-                m_jun: 'Jun 2026',
                 m_apr: 'Apr 2026',
-                cl_51: 'Faster: your full history loads instantly, and you get a warning if your phone runs out of space mid-game.',
+                cl_62: 'Where each game was played, in History and Stats, and Graphite, a new gray-and-blue theme.',
+                cl_60: 'Envido and Truco buttons that score by the rulebook, and \u201cEdit game\u201d in every game.',
+                cl_528: 'Escoba arrives, the sixth game: Escoba de 15, 2 to 6 players or in pairs.',
+                cl_520: 'Puntitos comes to Android, on Google Play.',
+                cl_518: 'The rules of every game, in the app and ready to share.',
+                cl_512: 'Chinchón arrives, the fifth game, with minus ten, closing and re-entry.',
+                cl_53: 'Live games: your friends follow every point from their phones.',
                 cl_50: 'Tournaments: brackets with friends in Truco, Burako or Backgammon — knockout, league or groups.',
-                cl_48: 'Pica pica, redone: set who leads once and the app follows the rounds on its own.',
                 cl_40: 'Backgammon arrives, with the doubling cube, gammons and backgammons.',
-                cl_311: 'Head-to-head: your record against each friend, and as partners.',
                 cl_10: 'Puntitos launches on the App Store.',
                 cl_more: 'See the full version history on the App Store',
                 st_label: 'The studio',
@@ -1275,15 +1322,15 @@
                 nav_studio: 'Estúdio',
                 hero_eyebrow: 'Estúdio independente de apps',
                 hero_title: 'Fazemos o <em>Puntitos</em>, o anotador da mesa.',
-                hero_sub: 'A Kodera é um estúdio pequeno. Criamos, programamos e mantemos o Puntitos para que cada partida de Truco, Buraco, Generala ou Gamão fique bem anotada: sem papel, sem anúncios e sem discussão.',
+                hero_sub: 'A Kodera é um estúdio pequeno. Criamos, programamos e mantemos o Puntitos para que cada partida de Truco, Chinchón, Buraco, Generala, Gamão ou Escova fique bem anotada: sem papel, sem anúncios e sem discussão.',
                 hero_link: 'Conheça o app',
                 sheet_to: 'até 30',
                 sheet_team: 'Equipe',
                 sheet_us: 'Nós',
                 sheet_them: 'Eles',
                 app_label: 'O app',
-                app_tagline: 'Anotador de Truco, Buraco, Generala e Gamão.',
-                app_copy: 'Os pontos de sempre, anotados como na mesa: risquinhos para o truco, planilha para a generala, jogos baixados para o buraco e o dado de dobra para o gamão. Feito para usar com uma mão enquanto você joga.',
+                app_tagline: 'Anotador de Truco, Chinchón, Buraco, Generala, Gamão e Escova.',
+                app_copy: 'Os pontos de sempre, anotados como na mesa: risquinhos para o truco, as cartas que sobraram para o chinchón, jogos baixados para o buraco, planilha para a generala, o dado de dobra para o gamão e as escovas de cada mão. Feito para usar com uma mão enquanto você joga.',
                 fact_free: 'Grátis',
                 fact_devices: 'iPhone, iPad e Android',
                 fact_since: 'Desde abril de 2026',
@@ -1291,9 +1338,9 @@
                 shot_truco: 'Partida de Truco anotada com risquinhos: Nós 12, Eles 8',
                 shot_burako: 'Planilha de Buraco em duplas, rodada a rodada',
                 fan_caption: 'Telas do app',
-                games_title: 'Quatro jogos, cada um com <em>sua planilha</em>.',
+                games_title: 'Seis jogos, cada um com <em>sua planilha</em>.',
                 truco_meta: 'Até 15 ou 30 · de 2 a 6',
-                truco_desc: 'Os risquinhos, como na mesa. Um toque por ponto, desfazer quando alguém erra e, no 3 contra 3, o pica pica que segue a mão sozinho.',
+                truco_desc: 'Os risquinhos, como na mesa: um toque por ponto ou os botões de envido e truco, que somam conforme o regulamento. Pica pica no 3 contra 3, galo em três e, se na sua mesa se joga, mus.',
                 burako_name: 'Buraco',
                 burako_meta: 'Em dois ou em duplas',
                 burako_desc: 'Planilha por rodada com jogos baixados e totais automáticos. A mesa aprende a ordem e o app diz quem começa.',
@@ -1303,6 +1350,11 @@
                 bg_name: 'Gamão',
                 bg_meta: 'Até 3, 5, 7, 11 ou 15',
                 bg_desc: 'Dado de dobra com posse: dobre, aceite ou recuse e o app faz as contas. Gammon e backgammon valem o dobro e o triplo.',
+                chin_meta: 'De 2 a 8, ou em duplas',
+                chin_desc: 'Você marca as cartas que sobraram, com atalhos para menos dez, chinchón e quem cortou. Passou de 100, saiu — e pode reentrar. Na sua mesa é conga? Também vale.',
+                esc_name: 'Escova',
+                esc_meta: 'A de 15 · de 2 a 6 ou em duplas',
+                esc_desc: 'Toque em quem levou cada coisa — escovas, cartas, ouros, o sete de ouros, os setes — e soma sozinho. Ou marque só o total da mão.',
                 extras_title: 'E para a mesa de sempre:',
                 ex_t_title: 'Torneios',
                 ex_t_desc: 'Monte a chave com os amigos: mata-mata, liga ou grupos, com tabela, chave e pódio para compartilhar.',
@@ -1312,6 +1364,10 @@
                 ex_s_desc: 'Recordes, sequências, viradas, goleadas e o confronto direto com cada amigo.',
                 ex_c_title: 'Cartões',
                 ex_c_desc: 'O resultado final numa imagem pronta para mandar no grupo.',
+                ex_v_title: 'Ao vivo',
+                ex_v_desc: 'Transmita a partida: a mesa acompanha cada ponto pelo celular e, na Generala e no Buraco, também pode anotar.',
+                ex_r_title: 'Regras',
+                ex_r_desc: 'As regras de cada jogo no app, com desenhos: quanto vale cada coisa e o que depende de cada mesa.',
                 pr_label: 'Princípios',
                 pr_title: 'Feito para a mesa, <em>não para anúncios</em>.',
                 pr1_t: 'Sem anúncios.',
@@ -1324,16 +1380,22 @@
                 pr4_d: 'Não usamos ferramentas de publicidade ou de rastreamento de terceiros. A <a href="/puntos/privacy">política de privacidade</a> explica o que é guardado e por quê.',
                 cl_label: 'Versões',
                 cl_title: 'Um app <em>bem cuidado</em>.',
-                cl_sub: 'Mais de 30 versões desde o lançamento, em abril de 2026. Algumas delas:',
+                cl_sub: 'Mais de 80 versões desde o lançamento, em abril de 2026. Algumas delas:',
+                m_dec: 'Dez 2026',
+                m_nov: 'Nov 2026',
+                m_oct: 'Out 2026',
                 m_sep: 'Set 2026',
                 m_aug: 'Ago 2026',
-                m_jun: 'Jun 2026',
                 m_apr: 'Abr 2026',
-                cl_51: 'Mais ágil: o histórico completo na hora e um aviso se o celular ficar sem espaço no meio da partida.',
+                cl_62: 'O lugar de cada partida, no Histórico e nas Estatísticas, e Grafite, um tema novo em cinza e azul.',
+                cl_60: 'Botões de envido e truco que somam conforme o regulamento, e «Editar partida» em todos os jogos.',
+                cl_528: 'Chega a Escova, o sexto jogo: a de 15, de 2 a 6 ou em duplas.',
+                cl_520: 'O Puntitos chega ao Android, no Google Play.',
+                cl_518: 'As regras de cada jogo, no app e para compartilhar.',
+                cl_512: 'Chega o Chinchón, o quinto jogo, com menos dez, cortes e reentradas.',
+                cl_53: 'Partidas ao vivo: seus amigos acompanham cada ponto pelo celular.',
                 cl_50: 'Torneios: a chave com os amigos no Truco, Buraco ou Gamão — mata-mata, liga ou grupos.',
-                cl_48: 'Pica pica renovado: marque uma vez quem é mão e o app segue a rodada sozinho.',
                 cl_40: 'Chega o Gamão, com dado de dobra, gammon e backgammon.',
-                cl_311: 'Confronto direto: seu retrospecto contra cada amigo e como parceiros.',
                 cl_10: 'O Puntitos chega à App Store.',
                 cl_more: 'Ver o histórico completo na App Store',
                 st_label: 'O estúdio',

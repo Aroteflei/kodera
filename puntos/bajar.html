@@ -21,20 +21,33 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-    <!-- Un teléfono que llega hasta acá (o un iPad, que se presenta como una Mac) va directo a su tienda. La cuenta la lleva
-         middleware.js, en el servidor: esta página no manda ni guarda nada. -->
+    <!-- La cuenta la lleva middleware.js, en el servidor: esta página no manda ni guarda nada.
+         Un teléfono que llega hasta acá (o un iPad, que se presenta como una Mac) va directo a su tienda. Adentro de Instagram,
+         Facebook o TikTok no: en el iPhone ese salto queda en blanco. Ahí van los dos botones, con la misma regla que middleware.js. -->
     <script>
     (function () {
+        var APPLE_PT = ''; // el número de campañas de App Store Connect: el mismo que en middleware.js
         var ua = navigator.userAgent || '';
-        var ipad = /iPad/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-        if (/iPhone|iPod/.test(ua) || ipad) location.replace('https://apps.apple.com/app/id6761696563');
-        else if (/Android/i.test(ua)) location.replace('https://play.google.com/store/apps/details?id=com.puntos.app');
+        var ios = /iPhone|iPod|iPad/.test(ua);
+        var apple = ios || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var android = /Android/i.test(ua);
+        var adentro = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Barcelona|musical_ly|BytedanceWebview|TikTok|Snapchat|LinkedInApp|; wv\)/i.test(ua) || (ios && !/Safari\//.test(ua));
+        var codigo = ((location.pathname.match(/^\/puntitos\/([A-Za-z0-9-]{1,30})\/?$/) || [])[1] || 'web').toLowerCase();
+        var appStore = 'apps.apple.com/app/id6761696563' + (APPLE_PT ? '?pt=' + APPLE_PT + '&ct=' + codigo + '&mt=8' : '');
+        var play = 'https://play.google.com/store/apps/details?id=com.puntos.app&referrer=' + encodeURIComponent('utm_source=enlace&utm_campaign=' + codigo);
+        document.documentElement.className = apple ? 'tel es-apple' : android ? 'tel es-android' : 'compu';
+        // Adentro de otra app, el botón de Apple va con itms-apps: si no la deja abrir la tienda, por lo menos no se va la página.
+        window.PUNTITOS = { codigo: codigo, adentro: adentro, apple: (apple && adentro ? 'itms-apps://' : 'https://') + appStore, play: play };
+        if ((apple || android) && !adentro) location.replace(apple ? 'https://' + appStore : play);
+        // Si la abre en su navegador desde adentro de Instagram, llega con ?v y no se cuenta dos veces.
+        else if (adentro && history.replaceState) history.replaceState(null, '', location.pathname + '?v=1');
     })();
     </script>
 
+    <!-- Las letras, sin frenar la página: en la playa o en el puerto la señal es poca. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
@@ -59,18 +72,44 @@
         h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.5rem, 6vw, 3.4rem); line-height: 1.05; letter-spacing: -0.015em; margin-top: 18px; }
         h1 em { color: var(--gold); }
         .que { color: var(--muted); max-width: 30em; margin-top: 10px; text-wrap: balance; }
+        /* El QR y su frase aparecen recién cuando está dibujado (`conqr`): sin JavaScript no queda un cuadrado vacío. */
+        .qr, .como, .ayuda { display: none; }
+        .conqr .qr, .conqr .como { display: block; }
         .qr { width: 252px; height: 252px; padding: 25px; margin-top: 26px; background: var(--card); border-radius: 22px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4); }
         .qr svg { display: block; width: 100%; height: 100%; }
         .como { font-weight: 500; margin-top: 18px; text-wrap: balance; }
         .tiendas { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: center; justify-content: center; margin-top: 22px; }
-        .tiendas a { display: block; border-radius: 9px; }
-        .tiendas img { height: 46px; width: auto; }
+        /* El botón se ve y se toca aunque la imagen de la tienda tarde: abajo de ella está escrito. */
+        .tiendas a { position: relative; display: flex; align-items: center; justify-content: center; height: var(--alto); width: calc(var(--alto) * var(--forma)); background: #000; color: #fff; border-radius: 9px; font-size: 0.82rem; font-weight: 600; line-height: 1.2; text-decoration: none; }
+        .tiendas { --alto: 46px; }
+        .tiendas .apple { --forma: 2.99; }
+        .tiendas .play { --forma: 3.4; }
+        .tiendas span { padding: 0 14px; text-wrap: balance; }
+        .tiendas img { position: absolute; inset: 0; width: 100%; height: 100%; }
         .datos { color: var(--muted); font-size: 0.92rem; margin-top: 20px; }
         footer { width: 100%; border-top: 1px solid var(--rule); padding: 16px 20px 20px; color: var(--muted); font-size: 0.88rem; }
         footer a { text-decoration: none; margin: 0 10px; display: inline-block; padding: 6px 2px; }
         footer a:hover { color: var(--text); }
         @media (max-height: 760px) { main { padding-top: 24px; } .qr { width: 212px; height: 212px; padding: 21px; margin-top: 18px; } }
-        .sinqr .qr { display: none; }
+        /* En un teléfono: los dos botones grandes, la tienda de ese teléfono primero. */
+        .tel main { padding: 26px 22px 20px; }
+        .tel .tiendas { --alto: 62px; flex-direction: column; gap: 14px; margin-top: 24px; }
+        .tel .tiendas a { font-size: 0.95rem; border-radius: 12px; }
+        .es-android .play { order: -1; }
+        .tel .datos { font-size: clamp(0.85rem, 4.2vw, 1rem); color: var(--text); margin-top: 22px; }
+        .tel .ayuda { display: block; max-width: 23em; color: var(--muted); font-size: 0.94rem; margin-top: 14px; padding: 11px 15px; border: 1px solid transparent; border-radius: 14px; text-wrap: balance; }
+        .tel .ayuda b { color: var(--text); font-weight: 600; }
+        .tel .ayuda .mas { font-size: 0.72em; letter-spacing: 0.14em; margin-right: -0.14em; vertical-align: 0.12em; }
+        .tel .trabada .ayuda { color: var(--text); border-color: var(--gold); background: rgba(227, 193, 113, 0.12); }
+        @media (max-height: 600px) {
+            .tel main { padding: 14px 20px 10px; }
+            .tel .icono { width: 54px; height: 54px; border-radius: 13px; }
+            .tel h1 { font-size: 2.2rem; margin-top: 10px; }
+            .tel .que { font-size: 0.98rem; margin-top: 6px; }
+            .tel .tiendas { --alto: 56px; gap: 11px; margin-top: 16px; }
+            .tel .datos { margin-top: 14px; }
+            .tel .ayuda { font-size: 0.88rem; line-height: 1.4; margin-top: 6px; padding: 8px 12px; }
+        }
     </style>
 </head>
 <body>
@@ -81,36 +120,48 @@
         <div class="qr" id="qr" role="img" aria-label="Código QR para bajar Puntitos"></div>
         <p class="como" data-t="como">Apuntale con la cámara del teléfono y se abre tu tienda.</p>
         <div class="tiendas">
-            <a class="apple" href="https://apps.apple.com/app/id6761696563" rel="noopener"><img data-apple src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/es-mx" alt="Descargar en la App Store" width="138" height="46"></a>
-            <a class="play" href="https://play.google.com/store/apps/details?id=com.puntos.app" rel="noopener"><img data-play src="/assets/google-play-es.png" alt="Disponible en Google Play" width="156" height="46"></a>
+            <a class="apple" href="https://apps.apple.com/app/id6761696563" rel="noopener"><span>Descargar en la App Store</span><img data-apple src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/es-mx" alt="" width="138" height="46"></a>
+            <a class="play" href="https://play.google.com/store/apps/details?id=com.puntos.app" rel="noopener"><span>Disponible en Google Play</span><img data-play src="/assets/google-play-es.png" alt="" width="156" height="46"></a>
         </div>
-        <p class="datos" data-t="datos">Gratis · Sin publicidad · Sin cuenta</p>
+        <p class="datos" data-t="datos">Gratis · Sin publicidad · Anota sin internet</p>
+        <p class="ayuda" data-t="ayudaTienda"></p>
     </main>
     <footer><a href="/">Kodera</a><a href="/puntos/support" data-t="ayuda">Ayuda</a><a href="/puntos/privacy" data-t="privacidad">Privacidad</a></footer>
 
     <script type="module">
-        import { makeQR } from '/assets/qr.js';
         const T = {
-            pt: { titulo: 'Baixe o <em>Puntitos</em>', que: 'O marcador de truco, buraco, general, escova, gamão e chinchón.', como: 'Aponte a câmera do celular e a sua loja abre.', datos: 'Grátis · Sem anúncios · Sem conta', ayuda: 'Ajuda', privacidad: 'Privacidade', qr: 'Código QR para baixar o Puntitos', apple: ['pt-br', 'Baixar na App Store'], play: ['pt', 'Disponível no Google Play'], doc: 'Baixe o Puntitos' },
-            en: { titulo: 'Get <em>Puntitos</em>', que: 'The scorekeeper for truco, burako, generala, chinchón, escoba and backgammon.', como: 'Point your phone’s camera at it and your store opens.', datos: 'Free · No ads · No account needed', ayuda: 'Support', privacidad: 'Privacy', qr: 'QR code to get Puntitos', apple: ['en-us', 'Download on the App Store'], play: ['en', 'Get it on Google Play'], doc: 'Get Puntitos' },
+            es: { ayudaApple: '¿No se abre? Buscá <b>Puntitos</b> en la App Store, o tocá <b class="mas">•••</b> y abrí esta página en el navegador.', ayudaPlay: '¿No se abre? Buscá <b>Puntitos</b> en Google Play.' },
+            pt: { titulo: 'Baixe o <em>Puntitos</em>', que: 'O marcador de truco, buraco, general, escova, gamão e chinchón.', como: 'Aponte a câmera do celular e a sua loja abre.', datos: 'Grátis · Sem anúncios · Marca sem internet', ayuda: 'Ajuda', privacidad: 'Privacidade', qr: 'Código QR para baixar o Puntitos', apple: ['pt-br', 'Baixar na App Store'], play: ['pt', 'Disponível no Google Play'], doc: 'Baixe o Puntitos', ayudaApple: 'Não abriu? Procure <b>Puntitos</b> na App Store ou toque em <b class="mas">•••</b> e abra esta página no navegador.', ayudaPlay: 'Não abriu? Procure <b>Puntitos</b> no Google Play.' },
+            en: { titulo: 'Get <em>Puntitos</em>', que: 'The scorekeeper for truco, burako, generala, chinchón, escoba and backgammon.', como: 'Point your phone’s camera at it and your store opens.', datos: 'Free · No ads · Works offline', ayuda: 'Support', privacidad: 'Privacy', qr: 'QR code to get Puntitos', apple: ['en-us', 'Download on the App Store'], play: ['en', 'Get it on Google Play'], doc: 'Get Puntitos', ayudaApple: 'Didn’t open? Search for <b>Puntitos</b> in the App Store, or tap <b class="mas">•••</b> and open this page in your browser.', ayudaPlay: 'Didn’t open? Search for <b>Puntitos</b> on Google Play.' },
         };
+        const P = window.PUNTITOS; const raiz = document.documentElement; const $ = (q) => document.querySelector(q);
         const lang = ((navigator.languages && navigator.languages[0]) || navigator.language || 'es').slice(0, 2).toLowerCase();
-        const t = lang === 'es' ? null : T[lang] || T.en;
-        if (t) {
-            document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'; document.title = t.doc;
-            for (const el of document.querySelectorAll('[data-t]')) el.innerHTML = t[el.dataset.t];
-            const a = document.querySelector('[data-apple]'); a.src = a.src.replace(/[^/]+$/, t.apple[0]); a.alt = t.apple[1];
-            const p = document.querySelector('[data-play]'); p.src = `/assets/google-play-${t.play[0]}.png`; p.alt = t.play[1];
-            document.getElementById('qr').setAttribute('aria-label', t.qr);
+        const t = T[lang] || T.en;
+        t.ayudaTienda = raiz.classList.contains('es-android') ? t.ayudaPlay : t.ayudaApple;
+        if (t !== T.es) {
+            raiz.lang = lang === 'pt' ? 'pt-BR' : 'en'; document.title = t.doc;
+            const a = $('[data-apple]'); a.src = a.src.replace(/[^/]+$/, t.apple[0]); a.previousElementSibling.textContent = t.apple[1];
+            const p = $('[data-play]'); p.src = `/assets/google-play-${t.play[0]}.png`; p.previousElementSibling.textContent = t.play[1];
+            $('#qr').setAttribute('aria-label', t.qr);
         }
-        // El QR lleva la misma dirección (con su código), así que al leerlo la visita queda en el mismo lugar.
-        const codigo = (location.pathname.match(/^\/puntitos\/([A-Za-z0-9-]{1,20})\/?$/) || [])[1] || 'web';
-        try {
-            const { size, modules } = makeQR(`https://koderastudio.com/puntitos/${codigo.toLowerCase()}`);
-            let d = '';
-            for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (modules[y][x]) d += `M${x} ${y}h1v1h-1z`;
-            document.getElementById('qr').innerHTML = `<svg viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b2a1c" d="${d}"/></svg>`;
-        } catch { document.body.classList.add('sinqr'); }
+        for (const el of document.querySelectorAll('[data-t]')) if (t[el.dataset.t]) el.innerHTML = t[el.dataset.t];
+        $('a.apple').href = P.apple; $('a.play').href = P.play;
+
+        if (raiz.classList.contains('compu')) {
+            // El QR lleva la misma dirección (con su código), así que al leerlo la visita queda en el mismo lugar.
+            try {
+                const { makeQR } = await import('/assets/qr.js');
+                const { size, modules } = makeQR(`https://koderastudio.com/puntitos/${P.codigo.slice(0, 20)}`);
+                let d = '';
+                for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (modules[y][x]) d += `M${x} ${y}h1v1h-1z`;
+                $('#qr').innerHTML = `<svg viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b2a1c" d="${d}"/></svg>`;
+                document.body.classList.add('conqr');
+            } catch { /* sin QR quedan los dos botones */ }
+        } else {
+            // Tocó y sigue acá: la app que tiene adentro esta página no abrió la tienda. Que se vea qué hacer.
+            let salio = false; document.addEventListener('visibilitychange', () => { if (document.hidden) salio = true; });
+            $('.tiendas').addEventListener('click', () => { salio = false; setTimeout(() => { if (!salio && !document.hidden) document.body.classList.add('trabada'); }, 1500); });
+        }
     </script>
 </body>
 </html>

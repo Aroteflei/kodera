@@ -11,10 +11,8 @@
       "source": "/puntos/invite/:username([A-Za-z0-9_.]+)",
       "destination": "/puntos/invite"
     },
-    {
-      "source": "/puntitos/:codigo([A-Za-z0-9-]+)",
-      "destination": "/puntos/bajar"
-    }
+    { "source": "/puntitos/:codigo", "destination": "/puntos/bajar" },
+    { "source": "/puntitos/:codigo/", "destination": "/puntos/bajar" }
   ],
   "headers": [
     {

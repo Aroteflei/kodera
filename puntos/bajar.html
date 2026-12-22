@@ -37,7 +37,12 @@
         var play = 'https://play.google.com/store/apps/details?id=com.puntos.app&referrer=' + encodeURIComponent('utm_source=enlace&utm_campaign=' + codigo);
         document.documentElement.className = apple ? 'tel es-apple' : android ? 'tel es-android' : 'compu';
         // Adentro de otra app, el botón de Apple va con itms-apps: si no la deja abrir la tienda, por lo menos no se va la página.
-        window.PUNTITOS = { codigo: codigo, adentro: adentro, apple: (apple && adentro ? 'itms-apps://' : 'https://') + appStore, play: play };
+        // Y la salida al navegador del teléfono, que ahí sí la abre. Cada app deja salir por una puerta distinta (en Instagram,
+        // con su propia pregunta antes); si la primera no anda, el segundo toque prueba la otra. TikTok y Snapchat, por ninguna.
+        // Medido por otros en iPhone de verdad: github.com/shalanah/inapp-debugger (mar-2026) y plugwith.me (sep-2026).
+        var aca = location.origin + location.pathname + '?v=1', safari = aca.replace(/^http/, 'x-safari-http'), propia = '://extbrowser/?url=' + encodeURIComponent(aca);
+        var salidas = !(apple && adentro) || /musical_ly|BytedanceWebview|TikTok|Snapchat/i.test(ua) ? [] : /Barcelona/i.test(ua) ? ['barcelona' + propia, safari] : /Instagram/i.test(ua) ? ['instagram' + propia, safari] : [safari];
+        window.PUNTITOS = { codigo: codigo, adentro: adentro, apple: (apple && adentro ? 'itms-apps://' : 'https://') + appStore, play: play, salidas: salidas };
         if ((apple || android) && !adentro) location.replace(apple ? 'https://' + appStore : play);
         // Si la abre en su navegador desde adentro de Instagram, llega con ?v y no se cuenta dos veces.
         else if (adentro && history.replaceState) history.replaceState(null, '', location.pathname + '?v=1');
@@ -101,6 +106,8 @@
         .tel .ayuda b { color: var(--text); font-weight: 600; }
         .tel .ayuda .mas { font-size: 0.72em; letter-spacing: 0.14em; margin-right: -0.14em; vertical-align: 0.12em; }
         .tel .trabada .ayuda { color: var(--text); border-color: var(--gold); background: rgba(227, 193, 113, 0.12); }
+        .ayuda .salir { display: flex; align-items: center; justify-content: center; width: 210px; height: 46px; margin: 7px auto 8px; border: 1.5px solid rgba(241, 235, 221, 0.42); border-radius: 12px; color: var(--text); font-size: 0.95rem; font-weight: 600; text-decoration: none; }
+        .trabada .ayuda .salir { background: var(--gold); border-color: var(--gold); color: #0b2a1c; }
         @media (max-height: 600px) {
             .tel main { padding: 14px 20px 10px; }
             .tel .icono { width: 54px; height: 54px; border-radius: 13px; }
@@ -109,6 +116,7 @@
             .tel .tiendas { --alto: 56px; gap: 11px; margin-top: 16px; }
             .tel .datos { margin-top: 14px; }
             .tel .ayuda { font-size: 0.88rem; line-height: 1.4; margin-top: 6px; padding: 8px 12px; }
+            .ayuda .salir { height: 42px; margin: 5px auto 6px; }
         }
     </style>
 </head>
@@ -130,14 +138,14 @@
 
     <script type="module">
         const T = {
-            es: { ayudaApple: '¿No se abre? Buscá <b>Puntitos</b> en la App Store, o tocá <b class="mas">•••</b> y abrí esta página en el navegador.', ayudaPlay: '¿No se abre? Buscá <b>Puntitos</b> en Google Play.' },
-            pt: { titulo: 'Baixe o <em>Puntitos</em>', que: 'O marcador de truco, buraco, general, escova, gamão e chinchón.', como: 'Aponte a câmera do celular e a sua loja abre.', datos: 'Grátis · Sem anúncios · Marca sem internet', ayuda: 'Ajuda', privacidad: 'Privacidade', qr: 'Código QR para baixar o Puntitos', apple: ['pt-br', 'Baixar na App Store'], play: ['pt', 'Disponível no Google Play'], doc: 'Baixe o Puntitos', ayudaApple: 'Não abriu? Procure <b>Puntitos</b> na App Store ou toque em <b class="mas">•••</b> e abra esta página no navegador.', ayudaPlay: 'Não abriu? Procure <b>Puntitos</b> no Google Play.' },
-            en: { titulo: 'Get <em>Puntitos</em>', que: 'The scorekeeper for truco, burako, generala, chinchón, escoba and backgammon.', como: 'Point your phone’s camera at it and your store opens.', datos: 'Free · No ads · Works offline', ayuda: 'Support', privacidad: 'Privacy', qr: 'QR code to get Puntitos', apple: ['en-us', 'Download on the App Store'], play: ['en', 'Get it on Google Play'], doc: 'Get Puntitos', ayudaApple: 'Didn’t open? Search for <b>Puntitos</b> in the App Store, or tap <b class="mas">•••</b> and open this page in your browser.', ayudaPlay: 'Didn’t open? Search for <b>Puntitos</b> on Google Play.' },
+            es: { ayudaSalir: '¿No se abre? <a class="salir">Abrir en el navegador</a> O buscá <b>Puntitos</b> en la App Store.', ayudaBuscar: '¿No se abre? Buscá <b>Puntitos</b> en la App Store.', ayudaApple: '¿No se abre? Buscá <b>Puntitos</b> en la App Store, o tocá <b class="mas">•••</b> y abrí esta página en el navegador.', ayudaPlay: '¿No se abre? Buscá <b>Puntitos</b> en Google Play.' },
+            pt: { titulo: 'Baixe o <em>Puntitos</em>', que: 'O marcador de truco, buraco, general, escova, gamão e chinchón.', como: 'Aponte a câmera do celular e a sua loja abre.', datos: 'Grátis · Sem anúncios · Marca sem internet', ayuda: 'Ajuda', privacidad: 'Privacidade', qr: 'Código QR para baixar o Puntitos', apple: ['pt-br', 'Baixar na App Store'], play: ['pt', 'Disponível no Google Play'], doc: 'Baixe o Puntitos', ayudaSalir: 'Não abriu? <a class="salir">Abrir no navegador</a> Ou procure <b>Puntitos</b> na App Store.', ayudaBuscar: 'Não abriu? Procure <b>Puntitos</b> na App Store.', ayudaApple: 'Não abriu? Procure <b>Puntitos</b> na App Store ou toque em <b class="mas">•••</b> e abra esta página no navegador.', ayudaPlay: 'Não abriu? Procure <b>Puntitos</b> no Google Play.' },
+            en: { titulo: 'Get <em>Puntitos</em>', que: 'The scorekeeper for truco, burako, generala, chinchón, escoba and backgammon.', como: 'Point your phone’s camera at it and your store opens.', datos: 'Free · No ads · Works offline', ayuda: 'Support', privacidad: 'Privacy', qr: 'QR code to get Puntitos', apple: ['en-us', 'Download on the App Store'], play: ['en', 'Get it on Google Play'], doc: 'Get Puntitos', ayudaSalir: 'Didn’t open? <a class="salir">Open in browser</a> Or search for <b>Puntitos</b> in the App Store.', ayudaBuscar: 'Didn’t open? Search for <b>Puntitos</b> in the App Store.', ayudaApple: 'Didn’t open? Search for <b>Puntitos</b> in the App Store, or tap <b class="mas">•••</b> and open this page in your browser.', ayudaPlay: 'Didn’t open? Search for <b>Puntitos</b> on Google Play.' },
         };
         const P = window.PUNTITOS; const raiz = document.documentElement; const $ = (q) => document.querySelector(q);
         const lang = ((navigator.languages && navigator.languages[0]) || navigator.language || 'es').slice(0, 2).toLowerCase();
         const t = T[lang] || T.en;
-        t.ayudaTienda = raiz.classList.contains('es-android') ? t.ayudaPlay : t.ayudaApple;
+        t.ayudaTienda = raiz.classList.contains('es-android') ? t.ayudaPlay : P.salidas.length ? t.ayudaSalir : P.adentro ? t.ayudaApple : t.ayudaBuscar;
         if (t !== T.es) {
             raiz.lang = lang === 'pt' ? 'pt-BR' : 'en'; document.title = t.doc;
             const a = $('[data-apple]'); a.src = a.src.replace(/[^/]+$/, t.apple[0]); a.previousElementSibling.textContent = t.apple[1];
@@ -160,7 +168,17 @@
         } else {
             // Tocó y sigue acá: la app que tiene adentro esta página no abrió la tienda. Que se vea qué hacer.
             let salio = false; document.addEventListener('visibilitychange', () => { if (document.hidden) salio = true; });
-            $('.tiendas').addEventListener('click', () => { salio = false; setTimeout(() => { if (!salio && !document.hidden) document.body.classList.add('trabada'); }, 1500); });
+            const sigueAca = (hacer) => { salio = false; setTimeout(() => { if (!salio && !document.hidden) hacer(); }, 1500); };
+            $('.tiendas').addEventListener('click', () => sigueAca(() => document.body.classList.add('trabada')));
+            const salir = $('.salir'); let i = 0;
+            if (salir) {
+                salir.href = P.salidas[0];
+                salir.addEventListener('click', (e) => {
+                    // Facebook y Threads a Safari sólo lo dejan pasar como ventana nueva.
+                    if (/^x-safari/.test(salir.href) && /FBAN|FBAV|FB_IAB|FBIOS|Barcelona/i.test(navigator.userAgent)) { e.preventDefault(); window.open(salir.href); }
+                    sigueAca(() => { i += 1; salir.href = P.salidas[i % P.salidas.length]; });
+                });
+            }
         }
     </script>
 </body>

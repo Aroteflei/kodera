@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bajá Puntitos</title>
+    <meta name="description" content="Puntitos, el anotador de truco, chinchón, burako, generala, escoba y backgammon. Gratis, para iPhone, iPad y Android.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0f3b2c">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Puntitos">
+    <meta property="og:title" content="Puntitos: anotador de truco, burako y generala">
+    <meta property="og:description" content="Gratis y sin publicidad. Para iPhone y Android.">
+    <meta property="og:image" content="https://www.koderastudio.com/puntos/og-bajar.jpg">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="500">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- Un teléfono que llega hasta acá (o un iPad, que se presenta como una Mac) va directo a su tienda. La cuenta la lleva
+         middleware.js, en el servidor: esta página no manda ni guarda nada. -->
+    <script>
+    (function () {
+        var ua = navigator.userAgent || '';
+        var ipad = /iPad/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        if (/iPhone|iPod/.test(ua) || ipad) location.replace('https://apps.apple.com/app/id6761696563');
+        else if (/Android/i.test(ua)) location.replace('https://play.google.com/store/apps/details?id=com.puntos.app');
+    })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --felt: #0f3b2c; --felt-deep: #072218; --felt-hi: #186045;
+            --text: #f1ebdd; --muted: #b9c2b4; --rule: rgba(241, 235, 221, 0.13); --gold: #e3c171; --card: #fffdf7;
+            --serif: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+            --sans: 'Instrument Sans', ui-sans-serif, -apple-system, 'Segoe UI', sans-serif;
+            color-scheme: dark;
+        }
+        html { -webkit-text-size-adjust: 100%; background: var(--felt-deep); }
+        body {
+            min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center;
+            font-family: var(--sans); font-size: 17px; line-height: 1.5; color: var(--text); text-align: center;
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, var(--felt-hi) 0%, var(--felt) 45%, var(--felt-deep) 100%) no-repeat;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: inherit; }
+        img { display: block; }
+        :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+        main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px 28px; }
+        .icono { width: 72px; height: 72px; border-radius: 17px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+        h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.5rem, 6vw, 3.4rem); line-height: 1.05; letter-spacing: -0.015em; margin-top: 18px; }
+        h1 em { color: var(--gold); }
+        .que { color: var(--muted); max-width: 30em; margin-top: 10px; text-wrap: balance; }
+        .qr { width: 252px; height: 252px; padding: 25px; margin-top: 26px; background: var(--card); border-radius: 22px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4); }
+        .qr svg { display: block; width: 100%; height: 100%; }
+        .como { font-weight: 500; margin-top: 18px; text-wrap: balance; }
+        .tiendas { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: center; justify-content: center; margin-top: 22px; }
+        .tiendas a { display: block; border-radius: 9px; }
+        .tiendas img { height: 46px; width: auto; }
+        .datos { color: var(--muted); font-size: 0.92rem; margin-top: 20px; }
+        footer { width: 100%; border-top: 1px solid var(--rule); padding: 16px 20px 20px; color: var(--muted); font-size: 0.88rem; }
+        footer a { text-decoration: none; margin: 0 10px; display: inline-block; padding: 6px 2px; }
+        footer a:hover { color: var(--text); }
+        @media (max-height: 760px) { main { padding-top: 24px; } .qr { width: 212px; height: 212px; padding: 21px; margin-top: 18px; } }
+        .sinqr .qr { display: none; }
+    </style>
+</head>
+<body>
+    <main>
+        <img class="icono" src="/assets/puntitos-icon-192.webp" width="72" height="72" alt="">
+        <h1 data-t="titulo">Bajá <em>Puntitos</em></h1>
+        <p class="que" data-t="que">El anotador de truco, chinchón, burako, generala, escoba y backgammon.</p>
+        <div class="qr" id="qr" role="img" aria-label="Código QR para bajar Puntitos"></div>
+        <p class="como" data-t="como">Apuntale con la cámara del teléfono y se abre tu tienda.</p>
+        <div class="tiendas">
+            <a class="apple" href="https://apps.apple.com/app/id6761696563" rel="noopener"><img data-apple src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/es-mx" alt="Descargar en la App Store" width="138" height="46"></a>
+            <a class="play" href="https://play.google.com/store/apps/details?id=com.puntos.app" rel="noopener"><img data-play src="/assets/google-play-es.png" alt="Disponible en Google Play" width="156" height="46"></a>
+        </div>
+        <p class="datos" data-t="datos">Gratis · Sin publicidad · Sin cuenta</p>
+    </main>
+    <footer><a href="/">Kodera</a><a href="/puntos/support" data-t="ayuda">Ayuda</a><a href="/puntos/privacy" data-t="privacidad">Privacidad</a></footer>
+
+    <script type="module">
+        import { makeQR } from '/assets/qr.js';
+        const T = {
+            pt: { titulo: 'Baixe o <em>Puntitos</em>', que: 'O marcador de truco, buraco, general, escova, gamão e chinchón.', como: 'Aponte a câmera do celular e a sua loja abre.', datos: 'Grátis · Sem anúncios · Sem conta', ayuda: 'Ajuda', privacidad: 'Privacidade', qr: 'Código QR para baixar o Puntitos', apple: ['pt-br', 'Baixar na App Store'], play: ['pt', 'Disponível no Google Play'], doc: 'Baixe o Puntitos' },
+            en: { titulo: 'Get <em>Puntitos</em>', que: 'The scorekeeper for truco, burako, generala, chinchón, escoba and backgammon.', como: 'Point your phone’s camera at it and your store opens.', datos: 'Free · No ads · No account needed', ayuda: 'Support', privacidad: 'Privacy', qr: 'QR code to get Puntitos', apple: ['en-us', 'Download on the App Store'], play: ['en', 'Get it on Google Play'], doc: 'Get Puntitos' },
+        };
+        const lang = ((navigator.languages && navigator.languages[0]) || navigator.language || 'es').slice(0, 2).toLowerCase();
+        const t = lang === 'es' ? null : T[lang] || T.en;
+        if (t) {
+            document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'; document.title = t.doc;
+            for (const el of document.querySelectorAll('[data-t]')) el.innerHTML = t[el.dataset.t];
+            const a = document.querySelector('[data-apple]'); a.src = a.src.replace(/[^/]+$/, t.apple[0]); a.alt = t.apple[1];
+            const p = document.querySelector('[data-play]'); p.src = `/assets/google-play-${t.play[0]}.png`; p.alt = t.play[1];
+            document.getElementById('qr').setAttribute('aria-label', t.qr);
+        }
+        // El QR lleva la misma dirección (con su código), así que al leerlo la visita queda en el mismo lugar.
+        const codigo = (location.pathname.match(/^\/puntitos\/([A-Za-z0-9-]{1,20})\/?$/) || [])[1] || 'web';
+        try {
+            const { size, modules } = makeQR(`https://koderastudio.com/puntitos/${codigo.toLowerCase()}`);
+            let d = '';
+            for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (modules[y][x]) d += `M${x} ${y}h1v1h-1z`;
+            document.getElementById('qr').innerHTML = `<svg viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b2a1c" d="${d}"/></svg>`;
+        } catch { document.body.classList.add('sinqr'); }
+    </script>
+</body>
+</html>

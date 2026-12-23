@@ -1,4 +1,6 @@
-// El dibujante de QR de la app (src/qr.js), para la página de /puntitos/<código>. Port de qrcode-generator, de Kazuhiko Arase (MIT).
+// El QR de la página /puntitos/<código>, con el diseño de Puntitos: puntos redondos, esquinas redondeadas y el ícono en el
+// medio. El cálculo es el de la app (src/qr.js, port de qrcode-generator, de Kazuhiko Arase, MIT), acá con corrección Q:
+// se lee aunque falte hasta un 25 %, y el ícono tapa menos del 5 %. Lo usa también el que hace los QR para imprimir.
 
 const G15 = 0x537;
 const G15_MASK = 0x5412;
@@ -43,15 +45,15 @@ function getErrorCorrectPolynomial(ec) {
   return a;
 }
 
-// ECL M only: [blockCount, totalCount, dataCount]
+// Corrección Q, por versión: [bloques, total, datos], y otra vez si los bloques no son todos iguales.
 const RS_BLOCK = {
-  1: [1, 26, 16], 2: [1, 44, 28], 3: [1, 70, 44],
-  4: [2, 50, 32], 5: [2, 67, 43], 6: [4, 43, 27]
+  1: [1, 26, 13], 2: [1, 44, 22], 3: [2, 35, 17],
+  4: [2, 50, 24], 5: [2, 33, 15, 2, 34, 16], 6: [4, 43, 19]
 };
-function getRSBlocks(version) {
-  const [count, total, data] = RS_BLOCK[version];
+export function getRSBlocks(version) {
+  const row = RS_BLOCK[version];
   const out = [];
-  for (let i = 0; i < count; i++) out.push({ totalCount: total, dataCount: data });
+  for (let k = 0; k < row.length; k += 3) for (let i = 0; i < row[k]; i++) out.push({ totalCount: row[k + 1], dataCount: row[k + 2] });
   return out;
 }
 
@@ -164,7 +166,7 @@ function makeMatrix(version, size, data, mask) {
     if (modules[6][i] === null) modules[6][i] = i % 2 === 0;
   }
 
-  const bits = getBCHTypeInfo((0 << 3) | mask); // ECL M = 0
+  const bits = getBCHTypeInfo((3 << 3) | mask); // Q = 3
   for (let i = 0; i < 15; i++) {
     const mod = ((bits >> i) & 1) === 1;
     if (i < 6) modules[i][8] = mod;
@@ -236,9 +238,10 @@ function lostPoint(modules, size) {
   return lost;
 }
 
-export function makeQR(text) {
+// Desde la versión 4 (33 × 33): entran todas las direcciones de /puntitos/ y salen todas con el mismo tamaño de punto.
+export function makeQR(text, minVersion = 4) {
   const bytes = Array.from(new TextEncoder().encode(text));
-  let version = 1;
+  let version = minVersion;
   for (; version <= 6; version++) {
     let totalData = 0; for (const r of getRSBlocks(version)) totalData += r.dataCount;
     if (4 + 8 + bytes.length * 8 <= totalData * 8) break;
@@ -252,5 +255,29 @@ export function makeQR(text) {
     const p = lostPoint(m, size);
     if (p < bestPenalty) { bestPenalty = p; best = m; }
   }
-  return { size, modules: best };
+  return { size, version, modules: best };
+}
+
+const f = (x) => +x.toFixed(3);
+// Un rectángulo redondeado y un círculo, como trazos.
+const rr = (x, y, w, r) => `M${f(x + r)} ${f(y)}h${f(w - 2 * r)}a${r} ${r} 0 0 1 ${r} ${r}v${f(w - 2 * r)}a${r} ${r} 0 0 1 ${-r} ${r}h${f(2 * r - w)}a${r} ${r} 0 0 1 ${-r} ${-r}v${f(2 * r - w)}a${r} ${r} 0 0 1 ${r} ${-r}z`;
+const circulo = (x, y, r) => `M${f(x - r)} ${f(y)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
+
+// El dibujo, en unidades de punto y sin margen: el margen claro (4 puntos o más) lo pone la carta donde va.
+export function dibujarQR(text, id = 'qr') {
+  const { size: n, version, modules } = makeQR(text);
+  const esquinas = [[0, 0], [n - 7, 0], [0, n - 7]];
+  const a = n - 7, z = version > 5 ? 9 : 7, z0 = (n - z) / 2; // la esquina chica (de la versión 2 a la 6 hay una sola) y el lugar del ícono
+  const libre = (x, y) => !esquinas.some(([ex, ey]) => x >= ex && x < ex + 7 && y >= ey && y < ey + 7)
+    && !(Math.abs(x - a) <= 2 && Math.abs(y - a) <= 2) && !(x >= z0 && x < z0 + z && y >= z0 && y < z0 + z);
+  let puntos = '', ojos = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (modules[y][x] && libre(x, y)) puntos += circulo(x + 0.5, y + 0.5, 0.43);
+  for (const [x, y] of esquinas) ojos += rr(x, y, 7, 2.2) + rr(x + 1, y + 1, 5, 1.45) + rr(x + 2, y + 2, 3, 0.95);
+  ojos += rr(a - 2, a - 2, 5, 1.5) + rr(a - 1, a - 1, 3, 0.8) + circulo(a + 0.5, a + 0.5, 0.5);
+  const w = z - 0.9, i0 = z0 + 0.45; // el ícono de la app, con un poco de aire alrededor
+  const dorados = [-1, 0, 1].map((k) => circulo(i0 + w / 2 + k * w * 0.127, i0 + w * 0.624, f(w * 0.041))).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" aria-hidden="true"><defs><radialGradient id="${id}-pano" cx="50%" cy="50%" r="70.7%">`
+    + '<stop offset="0" stop-color="#1b543a"/><stop offset=".32" stop-color="#174a32"/><stop offset=".57" stop-color="#13422d"/><stop offset=".71" stop-color="#103927"/><stop offset="1" stop-color="#052014"/></radialGradient></defs>'
+    + `<path d="${ojos}" fill="#0b2b1c" fill-rule="evenodd"/><path d="${puntos}" fill="#0b2b1c"/>`
+    + `<path d="${rr(i0, i0, w, f(w * 0.225))}" fill="url(#${id}-pano)"/><path d="${dorados}" fill="#e2bb4e"/></svg>`;
 }

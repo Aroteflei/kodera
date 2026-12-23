@@ -78,11 +78,18 @@
         h1 em { color: var(--gold); }
         .que { color: var(--muted); max-width: 30em; margin-top: 10px; text-wrap: balance; }
         /* El QR y su frase aparecen recién cuando está dibujado (`conqr`): sin JavaScript no queda un cuadrado vacío. */
-        .qr, .como, .ayuda { display: none; }
-        .conqr .qr, .conqr .como { display: block; }
-        .qr { width: 252px; height: 252px; padding: 25px; margin-top: 26px; background: var(--card); border-radius: 22px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4); }
-        .qr svg { display: block; width: 100%; height: 100%; }
-        .como { font-weight: 500; margin-top: 18px; text-wrap: balance; }
+        .mazo, .como, .ayuda { display: none; }
+        .conqr .mazo, .conqr .como { display: block; }
+        /* El QR va en una carta crema con filo dorado y, atrás, dos dadas vuelta: el diseño del cartel para imprimir. */
+        .mazo { --carta: min(320px, 100vw - 104px); --margen: calc(var(--carta) * 0.135); position: relative; isolation: isolate; width: var(--carta); height: var(--carta); margin-top: 34px; }
+        .mazo::before, .mazo::after, .qr { border-radius: 23px; box-shadow: 0 16px 34px -10px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.28); }
+        .mazo::before, .mazo::after { content: ''; position: absolute; inset: 0; z-index: -1; transform-origin: 50% 135%; transform: rotate(-5.5deg); border: 1.5px solid rgba(214, 168, 63, 0.62); background: linear-gradient(180deg, #1d5a3f 0%, #103a29 100%); }
+        .mazo::after { transform: rotate(5.5deg); }
+        .qr { position: relative; width: 100%; height: 100%; padding: var(--margen); background: linear-gradient(180deg, #fbf8ee 0%, #f6f0e1 55%, #efe7d2 100%); }
+        .qr::before { content: ''; position: absolute; inset: calc(var(--carta) * 0.028); border: 1.5px solid rgba(201, 162, 78, 0.55); border-radius: 15px; }
+        .qr svg { display: block; width: 100%; height: 100%; overflow: visible; }
+        .conqr .icono { display: none; } /* ya está en el medio del QR */
+        .como { position: relative; font-weight: 500; margin-top: 30px; text-wrap: balance; }
         .tiendas { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: center; justify-content: center; margin-top: 22px; }
         /* El botón se ve y se toca aunque la imagen de la tienda tarde: abajo de ella está escrito. */
         .tiendas a { position: relative; display: flex; align-items: center; justify-content: center; height: var(--alto); width: calc(var(--alto) * var(--forma)); background: #000; color: #fff; border-radius: 9px; font-size: 0.82rem; font-weight: 600; line-height: 1.2; text-decoration: none; }
@@ -95,7 +102,7 @@
         footer { width: 100%; border-top: 1px solid var(--rule); padding: 16px 20px 20px; color: var(--muted); font-size: 0.88rem; }
         footer a { text-decoration: none; margin: 0 10px; display: inline-block; padding: 6px 2px; }
         footer a:hover { color: var(--text); }
-        @media (max-height: 760px) { main { padding-top: 24px; } .qr { width: 212px; height: 212px; padding: 21px; margin-top: 18px; } }
+        @media (max-height: 800px) { main { padding-top: 24px; } .mazo { --carta: min(248px, 100vw - 104px); margin-top: 26px; } .como { margin-top: 24px; } }
         /* En un teléfono: los dos botones grandes, la tienda de ese teléfono primero. */
         .tel main { padding: 26px 22px 20px; }
         .tel .tiendas { --alto: 62px; flex-direction: column; gap: 14px; margin-top: 24px; }
@@ -125,7 +132,7 @@
         <img class="icono" src="/assets/puntitos-icon-192.webp" width="72" height="72" alt="">
         <h1 data-t="titulo">Bajá <em>Puntitos</em></h1>
         <p class="que" data-t="que">El anotador de truco, chinchón, burako, generala, escoba y backgammon.</p>
-        <div class="qr" id="qr" role="img" aria-label="Código QR para bajar Puntitos"></div>
+        <div class="mazo"><div class="qr" id="qr" role="img" aria-label="Código QR para bajar Puntitos"></div></div>
         <p class="como" data-t="como">Apuntale con la cámara del teléfono y se abre tu tienda.</p>
         <div class="tiendas">
             <a class="apple" href="https://apps.apple.com/app/id6761696563" rel="noopener"><span>Descargar en la App Store</span><img data-apple src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/es-mx" alt="" width="138" height="46"></a>
@@ -158,11 +165,8 @@
         if (raiz.classList.contains('compu')) {
             // El QR lleva la misma dirección (con su código), así que al leerlo la visita queda en el mismo lugar.
             try {
-                const { makeQR } = await import('/assets/qr.js');
-                const { size, modules } = makeQR(`https://koderastudio.com/puntitos/${P.codigo.slice(0, 20)}`);
-                let d = '';
-                for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (modules[y][x]) d += `M${x} ${y}h1v1h-1z`;
-                $('#qr').innerHTML = `<svg viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" aria-hidden="true"><path fill="#0b2a1c" d="${d}"/></svg>`;
+                const { dibujarQR } = await import('/assets/qr.js');
+                $('#qr').innerHTML = dibujarQR(`https://koderastudio.com/puntitos/${P.codigo.slice(0, 20)}`);
                 document.body.classList.add('conqr');
             } catch { /* sin QR quedan los dos botones */ }
         } else {

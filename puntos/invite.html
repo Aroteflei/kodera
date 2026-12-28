@@ -3,381 +3,184 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invitación — Puntitos</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌘</text></svg>">
+    <title>Te invitan a Puntitos</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0f3b2c">
 
-    <!-- Open Graph / Twitter / iMessage rich preview tags. iMessage shows
-         the title + image when the URL is sent in a chat — much better
-         than the bare-URL fallback. We populate the @username dynamically
-         via JS below (the rich preview crawlers won't see it, they'll
-         see the static "Te invitan a Puntitos" instead, which is fine).
-    -->
+    <!-- Lo que se ve en WhatsApp o en Mensajes antes de tocar el link (ahí no se sabe quién invita). -->
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Puntitos">
     <meta property="og:title" content="Te invitan a Puntitos">
-    <meta property="og:description" content="Anotador de Truco, Burako y Generala. Aceptá la invitación y agregalo como amigo.">
-    <!-- v3.21: la imagen anterior (icon-1024.png) no existía en el repo — 404 →
-         los previews de iMessage/WhatsApp salían sin imagen. og-invite.png es
-         una card 1200×630 dibujada con la estética Mesa Verde de la app. -->
-    <meta property="og:image" content="https://koderastudio.com/puntos/og-invite.jpg">
+    <meta property="og:description" content="Anotador de truco, burako, chinchón y más. Gratis.">
+    <meta property="og:image" content="https://www.koderastudio.com/puntos/og-invite.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://koderastudio.com/puntos/og-invite.jpg">
+    <meta name="twitter:image" content="https://www.koderastudio.com/puntos/og-invite.jpg">
 
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- 6.7 (#193): la invitación de un amigo. Con la app puesta, el link la abre solo y esta página no se ve (Universal Links en
+         iPhone, App Links en Android). Sin la app: primero bajarla, y después volver acá a abrir la invitación, que es lo que le
+         dice a la app quién invitó. Hasta la 6.6 el primer botón era «Abrir en Puntitos»: sin la app no hacía nada (en el iPhone,
+         un error de Safari). El aspecto y lo de estar adentro de Instagram, iguales a bajar.html. -->
+    <script>
+    (function () {
+        var ua = navigator.userAgent || '';
+        var ios = /iPhone|iPod|iPad/.test(ua);
+        var apple = ios || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var android = /Android/i.test(ua);
+        var adentro = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Barcelona|musical_ly|BytedanceWebview|TikTok|Snapchat|LinkedInApp|; wv\)/i.test(ua) || (ios && !/Safari\//.test(ua));
+        document.documentElement.className = apple ? 'tel es-apple' : android ? 'tel es-android' : 'compu';
+        // El @ viene en ?u=, que es como lo manda la app; también vale en la dirección (/puntos/invite/<@>). `i` es quién es de verdad: el @ puede haber cambiado de dueño.
+        var q = new URLSearchParams(location.search);
+        var m = (location.pathname.match(/\/puntos\/invite\/([a-z0-9_.]{3,20})\/?$/i) || [])[1] || q.get('u') || '';
+        var quien = /^[a-z0-9_.]{3,20}$/i.test(m) ? m.toLowerCase() : null;
+        var uid = q.get('i') || '';
+        window.PUNTITOS = {
+            quien: quien, adentro: adentro,
+            abrir: quien ? 'puntitos://invite/' + quien + (/^[A-Za-z0-9_-]{6,128}$/.test(uid) ? '?i=' + encodeURIComponent(uid) : '') : null,
+            apple: (apple && adentro ? 'itms-apps://' : 'https://') + 'apps.apple.com/app/id6761696563',
+            play: 'https://play.google.com/store/apps/details?id=com.puntos.app&referrer=' + encodeURIComponent('utm_source=enlace&utm_campaign=invitacion')
+        };
+    })();
+    </script>
+
+    <!-- Las letras, sin frenar la página. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=General+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
         :root {
-            --bg-primary: #0a0a0b;
-            --bg-secondary: #111113;
-            --text-primary: #f4f4f5;
-            --text-secondary: #a1a1aa;
-            --text-tertiary: #52525b;
-            --accent: #e8c872;
-            --accent-soft: rgba(232, 200, 114, 0.12);
-            --border: rgba(255, 255, 255, 0.06);
-            --font-display: 'Instrument Serif', Georgia, serif;
-            --font-body: 'General Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --felt: #0f3b2c; --felt-deep: #072218; --felt-hi: #186045;
+            --text: #f1ebdd; --muted: #b9c2b4; --rule: rgba(241, 235, 221, 0.13); --gold: #e3c171;
+            --serif: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+            --sans: 'Instrument Sans', ui-sans-serif, -apple-system, 'Segoe UI', sans-serif;
+            color-scheme: dark;
         }
-
+        html { -webkit-text-size-adjust: 100%; background: var(--felt-deep); }
         body {
-            font-family: var(--font-body);
-            background: var(--bg-primary);
-            color: var(--text-secondary);
-            line-height: 1.7;
+            min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center;
+            font-family: var(--sans); font-size: 17px; line-height: 1.5; color: var(--text); text-align: center;
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, var(--felt-hi) 0%, var(--felt) 45%, var(--felt-deep) 100%) no-repeat;
             -webkit-font-smoothing: antialiased;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
         }
-
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            opacity: 0.03;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-            background-size: 200px;
+        a { color: inherit; }
+        img { display: block; }
+        :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+        main { flex: 1; width: 100%; max-width: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 22px 20px; }
+        .icono { width: 72px; height: 72px; border-radius: 17px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+        h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.1rem, 9.6vw, 3rem); line-height: 1.08; letter-spacing: -0.015em; margin-top: 18px; text-wrap: balance; }
+        h1 em { display: block; color: var(--gold); overflow-wrap: anywhere; }
+        h1.largo em { font-size: 0.8em; }
+        .que { color: var(--muted); margin-top: 10px; text-wrap: balance; }
+        .pasos { width: 100%; display: flex; flex-direction: column; align-items: center; }
+        .paso { width: 100%; display: flex; flex-direction: column; align-items: center; margin-top: 26px; }
+        .paso p { font-weight: 500; text-wrap: balance; }
+        .paso + .paso { padding-top: 24px; border-top: 1px solid var(--rule); }
+        /* El botón se ve y se toca aunque la imagen de la tienda tarde: abajo de ella está escrito. */
+        .tiendas { --alto: 62px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+        .tiendas a { position: relative; display: flex; align-items: center; justify-content: center; height: var(--alto); width: calc(var(--alto) * var(--forma)); background: #000; color: #fff; border-radius: 12px; font-size: 0.95rem; font-weight: 600; line-height: 1.2; text-decoration: none; }
+        .tiendas .apple { --forma: 2.99; }
+        .tiendas .play { --forma: 3.4; }
+        .tiendas span { padding: 0 14px; text-wrap: balance; }
+        .tiendas img { position: absolute; inset: 0; width: 100%; height: 100%; }
+        /* En un teléfono, sólo la tienda de ese teléfono. */
+        .es-apple .play, .es-android .apple { display: none; }
+        .compu .tiendas { flex-direction: row; flex-wrap: wrap; justify-content: center; --alto: 50px; }
+        .abrir { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 320px; min-height: 54px; margin-top: 12px; padding: 8px 18px; border: 1.5px solid var(--gold); border-radius: 14px; color: var(--gold); font-weight: 600; line-height: 1.25; text-decoration: none; }
+        .ayuda { display: none; color: var(--muted); font-size: 0.94rem; margin-top: 18px; text-wrap: balance; }
+        .ayuda b { color: var(--text); font-weight: 600; }
+        .ayuda .mas { font-size: 0.72em; letter-spacing: 0.14em; margin-right: -0.14em; vertical-align: 0.12em; }
+        .adentro .ayuda { display: block; }
+        /* Ya fue a la tienda y volvió: ahora lo que sigue es abrir la invitación. */
+        .volvio .pasos { flex-direction: column-reverse; }
+        .volvio .paso + .paso { padding-top: 0; border-top: 0; }
+        .volvio .paso:first-child { padding-top: 24px; border-top: 1px solid var(--rule); }
+        .volvio .abrir { background: var(--gold); color: #0b2a1c; min-height: 60px; }
+        .volvio .tiendas { --alto: 46px; }
+        .otra { display: none; margin-bottom: 12px; color: var(--muted); }
+        .volvio .otra { display: block; }
+        /* Un link sin un @ que sirva. */
+        .roto .invita, .roto #pasoAbrir, .sinroto { display: none; }
+        .roto .sinroto { display: block; }
+        footer { width: 100%; border-top: 1px solid var(--rule); padding: 16px 20px 20px; color: var(--muted); font-size: 0.88rem; }
+        footer a { text-decoration: none; margin: 0 10px; display: inline-block; padding: 6px 2px; }
+        footer a:hover { color: var(--text); }
+        @media (max-height: 600px) {
+            main { padding: 14px 20px 10px; }
+            .icono { width: 54px; height: 54px; border-radius: 13px; }
+            h1 { font-size: 2rem; margin-top: 10px; }
+            .que { font-size: 0.98rem; margin-top: 6px; }
+            .paso { margin-top: 16px; }
+            .paso + .paso, .volvio .paso:first-child { padding-top: 14px; }
+            .tiendas { --alto: 56px; }
+            .abrir { margin-top: 8px; min-height: 48px; }
         }
-
-        .container { max-width: 480px; margin: 0 auto; padding: 0 28px; width: 100%; }
-
-        header {
-            border-bottom: 1px solid var(--border);
-            padding: 24px 0;
-            position: relative;
-            z-index: 1;
-        }
-
-        header .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-family: var(--font-display);
-            font-size: 1.5rem;
-            color: var(--text-primary);
-            text-decoration: none;
-        }
-
-        .logo .dot { color: var(--accent); }
-
-        .label {
-            font-family: var(--font-body);
-            font-size: 0.7rem;
-            font-weight: 500;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--text-tertiary);
-        }
-
-        main {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            z-index: 1;
-            padding: 40px 0;
-        }
-
-        .invite-card {
-            text-align: center;
-        }
-
-        .eyebrow {
-            font-family: var(--font-body);
-            font-size: 0.72rem;
-            font-weight: 500;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 14px;
-        }
-
-        .username {
-            font-family: var(--font-display);
-            font-style: italic;
-            font-size: clamp(2.4rem, 9vw, 3.4rem);
-            line-height: 1.05;
-            color: var(--text-primary);
-            letter-spacing: -0.02em;
-        }
-
-        .invited-text {
-            font-family: var(--font-display);
-            font-style: italic;
-            font-size: clamp(1.6rem, 6vw, 2.1rem);
-            line-height: 1.15;
-            color: var(--text-primary);
-            margin-top: 6px;
-            letter-spacing: -0.01em;
-        }
-
-        .divider {
-            height: 1px;
-            background: var(--accent);
-            opacity: 0.5;
-            width: 50%;
-            margin: 28px auto;
-        }
-
-        .description {
-            font-family: var(--font-display);
-            font-style: italic;
-            font-size: 1.05rem;
-            line-height: 1.5;
-            color: var(--text-secondary);
-            margin-bottom: 32px;
-            padding: 0 12px;
-        }
-
-        .primary-btn {
-            display: inline-block;
-            width: 100%;
-            padding: 18px 28px;
-            background: var(--accent);
-            color: #0a0a0b;
-            font-family: var(--font-body);
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            text-decoration: none;
-            border-radius: 6px;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 6px 24px rgba(232, 200, 114, 0.25);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .primary-btn:hover, .primary-btn:focus {
-            transform: translateY(-1px);
-            box-shadow: 0 10px 30px rgba(232, 200, 114, 0.32);
-        }
-
-        .primary-btn:active {
-            transform: translateY(0);
-        }
-
-        .secondary-section {
-            margin-top: 28px;
-            padding-top: 22px;
-            border-top: 1px solid var(--border);
-        }
-
-        .secondary-text {
-            font-family: var(--font-display);
-            font-style: italic;
-            font-size: 0.95rem;
-            color: var(--text-tertiary);
-            margin-bottom: 14px;
-        }
-
-        .appstore-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 12px 22px;
-            background: transparent;
-            color: var(--text-secondary);
-            font-family: var(--font-body);
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            text-decoration: none;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            transition: border-color 0.2s ease, color 0.2s ease;
-        }
-
-        .appstore-btn:hover {
-            border-color: var(--text-tertiary);
-            color: var(--text-primary);
-        }
-
-        /* Las dos tiendas, una debajo de la otra y del mismo ancho. */
-        .store-links {
-            display: inline-flex;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 10px;
-        }
-
-        footer {
-            padding: 24px 0;
-            text-align: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .footer-text {
-            font-family: var(--font-body);
-            font-size: 0.7rem;
-            color: var(--text-tertiary);
-            letter-spacing: 0.05em;
-        }
-
-        .footer-text a {
-            color: var(--text-tertiary);
-            text-decoration: none;
-            border-bottom: 1px solid var(--border);
-            transition: color 0.2s ease, border-color 0.2s ease;
-        }
-
-        .footer-text a:hover {
-            color: var(--text-secondary);
-            border-color: var(--text-tertiary);
-        }
-
-        /* Error state — when the URL doesn't have a valid username */
-        .error-state .username,
-        .error-state .invited-text { display: none; }
-        .error-state .description { color: var(--text-tertiary); }
     </style>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <a href="https://koderastudio.com" class="logo">Kodera<span class="dot">.</span></a>
-            <span class="label">Puntitos</span>
-        </div>
-    </header>
-
     <main>
-        <div class="container">
-            <div class="invite-card" id="card">
-                <div class="eyebrow">· Invitación de amistad ·</div>
-                <div class="username" id="usernameLine">@cargando</div>
-                <div class="invited-text">te invitó a Puntitos</div>
-
-                <div class="divider"></div>
-
-                <div class="description" id="description">
-                    Anotador de Truco, Burako y Generala. Aceptá la invitación
-                    para conectarte y empezar a anotar partidas juntos.
-                </div>
-
-                <button class="primary-btn" id="openBtn" type="button">
-                    Abrir en Puntitos
-                </button>
-
-                <div class="secondary-section">
-                    <div class="secondary-text">¿Todavía no tenés la app?</div>
-                    <div class="store-links" id="storeLinks">
-                        <a class="appstore-btn" id="appStoreBtn"
-                           href="https://apps.apple.com/us/app/puntitos/id6761696563"
-                           target="_blank" rel="noopener">
-                            Descargar en App Store
-                        </a>
-                        <a class="appstore-btn" id="playStoreBtn"
-                           href="https://play.google.com/store/apps/details?id=com.puntos.app"
-                           target="_blank" rel="noopener">
-                            Descargar en Google Play
-                        </a>
-                    </div>
+        <img class="icono" src="/assets/puntitos-icon-192.webp" width="72" height="72" alt="">
+        <h1 class="invita"><em id="quien">Un amigo</em> <span data-t="invita">te invitó a Puntitos</span></h1>
+        <h1 class="sinroto" data-t="rotoTitulo">Este link no sirve</h1>
+        <p class="que invita" data-t="que">Anotador de truco, burako, chinchón y más. Gratis.</p>
+        <p class="que sinroto" data-t="roto">Pedí que te lo manden de nuevo. Mientras tanto, podés bajar la app:</p>
+        <div class="pasos">
+            <div class="paso" id="pasoBajar">
+                <p class="otra" data-t="otra">¿Todavía no?</p>
+                <div class="tiendas">
+                    <a class="apple" href="https://apps.apple.com/app/id6761696563" rel="noopener"><span>Descargar en la App Store</span><img data-apple src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/es-mx" alt="" width="185" height="62"></a>
+                    <a class="play" href="https://play.google.com/store/apps/details?id=com.puntos.app" rel="noopener"><span>Disponible en Google Play</span><img data-play src="/assets/google-play-es.png" alt="" width="211" height="62"></a>
                 </div>
             </div>
+            <div class="paso" id="pasoAbrir">
+                <p id="volve" data-t="volve">Cuando la tengas, volvé acá y tocá:</p>
+                <a class="abrir" id="abrir" href="#" data-t="abrir">Abrir la invitación</a>
+            </div>
         </div>
+        <p class="ayuda" data-t="ayudaDentro"></p>
     </main>
-
-    <footer>
-        <div class="container">
-            <p class="footer-text">
-                <a href="https://koderastudio.com">koderastudio.com</a> ·
-                Kodera LLC
-            </p>
-        </div>
-    </footer>
+    <footer><a href="/">Kodera</a><a href="/puntos/support" data-t="ayuda">Ayuda</a><a href="/puntos/privacy" data-t="privacidad">Privacidad</a></footer>
 
     <script>
-        // Extract @username from URL pathname.
-        // Vercel rewrite maps /puntos/invite/<username> → this page.
-        // window.location.pathname will be /puntos/invite/<username>
-        // (rewrite preserves the original path even though the file
-        // served is invite.html). Defensive: also accept a ?u= query
-        // param as a fallback for weird Vercel cache states.
-        function extractUsername() {
-            const path = window.location.pathname || '';
-            const m = path.match(/\/puntos\/invite\/([a-z0-9_.]{3,20})\b/i);
-            if (m) return m[1].toLowerCase();
-            const params = new URLSearchParams(window.location.search);
-            const q = params.get('u');
-            if (q && /^[a-z0-9_.]{3,20}$/i.test(q)) return q.toLowerCase();
-            return null;
+    (function () {
+        var T = {
+            es: { ayudaDentro: '¿No se abre? Tocá <b class="mas">•••</b> y abrí esta página en el navegador.', lista: '¿Ya la tenés?' },
+            pt: { doc: 'Convite para o Puntitos', invita: 'convidou você para o Puntitos', que: 'Marcador de truco, buraco, chinchón e mais. Grátis.', volve: 'Quando tiver o app, volte aqui e toque:', lista: 'Já tem o app?', abrir: 'Abrir o convite', otra: 'Ainda não?', rotoTitulo: 'Este link não funciona', roto: 'Peça para enviarem de novo. Enquanto isso, você pode baixar o app:', ayudaDentro: 'Não abre? Toque em <b class="mas">•••</b> e abra esta página no navegador.', ayuda: 'Ajuda', privacidad: 'Privacidade', titulo: ' convidou você para o Puntitos', amigo: 'Um amigo', apple: ['pt-br', 'Baixar na App Store'], play: ['pt', 'Disponível no Google Play'] },
+            en: { doc: 'You’re invited to Puntitos', invita: 'invited you to Puntitos', que: 'Scorekeeper for truco, burako, chinchón and more. Free.', volve: 'Once you have it, come back here and tap:', lista: 'Got the app?', abrir: 'Open the invite', otra: 'Not yet?', rotoTitulo: 'This link doesn’t work', roto: 'Ask for a new one. Meanwhile, you can get the app:', ayudaDentro: 'Not opening? Tap <b class="mas">•••</b> and open this page in your browser.', ayuda: 'Support', privacidad: 'Privacy', titulo: ' invited you to Puntitos', amigo: 'A friend', apple: ['en-us', 'Download on the App Store'], play: ['en', 'Get it on Google Play'] }
+        };
+        var P = window.PUNTITOS, raiz = document.documentElement, $ = function (q) { return document.querySelector(q); };
+        var lang = ((navigator.languages && navigator.languages[0]) || navigator.language || 'es').slice(0, 2).toLowerCase();
+        var t = T[lang] || T.en;
+        if (t !== T.es) {
+            raiz.lang = lang === 'pt' ? 'pt-BR' : 'en'; document.title = t.doc;
+            var a = $('[data-apple]'); a.src = a.src.replace(/[^/]+$/, t.apple[0]); a.previousElementSibling.textContent = t.apple[1];
+            var p = $('[data-play]'); p.src = '/assets/google-play-' + t.play[0] + '.png'; p.previousElementSibling.textContent = t.play[1];
+            $('#quien').textContent = t.amigo;
         }
+        document.querySelectorAll('[data-t]').forEach(function (el) { if (t[el.dataset.t]) el.innerHTML = t[el.dataset.t]; });
+        $('a.apple').href = P.apple; $('a.play').href = P.play;
+        if (P.adentro && !raiz.classList.contains('compu')) document.body.classList.add('adentro');
+        if (!P.quien) { document.body.classList.add('roto'); document.title = $('.sinroto').textContent; return; }
 
-        const username = extractUsername();
-        const usernameLine = document.getElementById('usernameLine');
-        const card = document.getElementById('card');
-        const openBtn = document.getElementById('openBtn');
-        const description = document.getElementById('description');
+        $('#quien').textContent = '@' + P.quien;
+        if (P.quien.length > 13) $('h1.invita').classList.add('largo');
+        document.title = '@' + P.quien + (t.titulo || ' te invitó a Puntitos');
+        $('#abrir').href = P.abrir;
 
-        if (!username) {
-            // Bad / missing username — degrade gracefully.
-            card.classList.add('error-state');
-            description.textContent = 'Este link de invitación no es válido o expiró. Pedile a tu amigo que te lo mande de nuevo.';
-            openBtn.style.display = 'none';
-        } else {
-            usernameLine.textContent = '@' + username;
-            // El uid valida que el @ no se haya reciclado: la app lo espera también por acá.
-            const uid = new URLSearchParams(location.search).get('i');
-            const deepLink = 'puntitos://invite/' + username + (uid && /^[A-Za-z0-9_-]{6,128}$/.test(uid) ? '?i=' + encodeURIComponent(uid) : '');
-            openBtn.addEventListener('click', () => {
-                // Trigger the puntitos:// URL scheme. Both apps register
-                // it (iOS: CFBundleURLTypes; Android: intent-filter in the
-                // manifest). If Puntitos is installed, the OS catches the
-                // scheme and opens the app (showing the AcceptInviteModal
-                // via @capacitor/app). If not, nothing visible happens —
-                // user can scroll down to the store buttons.
-                // Note: with Universal Links (iOS, apple-app-site-association)
-                // and verified App Links (Android, /.well-known/assetlinks.json)
-                // the https link itself opens the app and this page is
-                // never shown; this scheme is the fallback for when the
-                // page does load (browser without verification, desktop…).
-                window.location.href = deepLink;
-            });
-
-            // Update document title with username for browser tab + share previews.
-            document.title = '@' + username + ' te invitó a Puntitos';
-        }
-
-        // Store buttons by device: Google Play first on Android, App Store
-        // first on iPhone/iPad (already the HTML order), HTML order on
-        // desktop (App Store, Google Play). Without JS both still show.
-        if (/android/i.test(navigator.userAgent || '')) {
-            const storeLinks = document.getElementById('storeLinks');
-            storeLinks.insertBefore(document.getElementById('playStoreBtn'), storeLinks.firstChild);
-        }
+        // Fue a la tienda y volvió: «Abrir la invitación» pasa a ser lo primero. Se acuerda si el teléfono recarga la página.
+        var KEY = 'puntitos.fue', fue = false;
+        var volvio = function () { document.body.classList.add('volvio'); $('#volve').textContent = t.lista; };
+        try { fue = sessionStorage.getItem(KEY) === '1'; } catch (e) { /* sin guardar */ }
+        if (fue) volvio();
+        $('.tiendas').addEventListener('click', function (e) { if (e.target.closest('a')) { fue = true; try { sessionStorage.setItem(KEY, '1'); } catch (_e) { /* sin guardar */ } } });
+        document.addEventListener('visibilitychange', function () { if (!document.hidden && fue) volvio(); });
+        window.addEventListener('pageshow', function (e) { if (e.persisted && fue) volvio(); });
+    })();
     </script>
 </body>
 </html>
